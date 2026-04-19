@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QuickBite - Online Food Delivery App (End Sem Enhanced)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Skip-to-content link for accessibility (Universal Design / WCAG) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="app">
+
+            <!-- ============ SCREEN 1: SPLASH ============ -->
+            <!-- HCI: Affordance, Mental Model, Color Psychology, Visual Hierarchy, Gestalt Proximity -->
+            <div class="screen active" id="splash-screen">
+                <div class="splash-doodle-bg">
+                    <svg width="100%" height="100%">
+                        <pattern id="doodle" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                            <circle cx="20" cy="20" r="5" fill="rgba(255,255,255,0.15)"/>
+                            <path d="M70 70 Q 80 60 90 70" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none"/>
+                            <rect x="40" y="10" width="8" height="8" rx="2" fill="rgba(255,255,255,0.15)" transform="rotate(45 44 14)"/>
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#doodle)"/>
+                    </svg>
+                </div>
+
+                <div class="splash-status-bar">
+                    <span class="splash-time">9:41</span>
+                    <div class="splash-status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="splash-logo-section">
+                    <div class="splash-icon-new">
+                        <span class="material-symbols-outlined">restaurant</span>
+                    </div>
+                    <h1 class="splash-brand">QuickBite</h1>
+                    <p class="splash-tagline">Delicious food, delivered fast</p>
+                </div>
+
+                <div class="splash-characters">
+                    <div class="splash-char-center">
+                        <div class="splash-food-icon">🍔</div>
+                        <div class="splash-bounce-dot"></div>
+                    </div>
+                    <div class="splash-char-donut">🍩</div>
+                    <div class="splash-char-pizza">🍕</div>
+                    <span class="splash-sparkle splash-sparkle-top material-symbols-outlined">auto_awesome</span>
+                    <span class="splash-sparkle splash-sparkle-bottom material-symbols-outlined">favorite</span>
+                </div>
+
+                <div class="splash-bottom">
+                    <h2 class="splash-headline">Your Happy <br/><span class="splash-headline-accent">Plate, Delivered!</span></h2>
+                    <p class="splash-subtitle">The yummiest food in town, skipping straight to your tummy!</p>
+                    <div class="splash-dots">
+                        <div class="splash-dot active"></div>
+                        <div class="splash-dot"></div>
+                        <div class="splash-dot"></div>
+                    </div>
+                    <button type="button" class="splash-cta" onclick="navigateTo('onboarding-screen')" aria-label="Start using QuickBite">
+                        <span>Let's Eat!</span>
+                        <span class="material-symbols-outlined">celebration</span>
+                    </button>
+                    <button type="button" class="splash-login-link" onclick="navigateTo('login-screen')">
+                        Already a friend? <span class="underline">Log in</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 2: ONBOARDING ============ -->
+            <!-- HCI: Progressive Disclosure, Learnability, Tutorial Support, Gestalt Continuity -->
+            <div class="screen" id="onboarding-screen">
+                <div class="onboarding-ambient">
+                    <div class="onboarding-orb orb-one"></div>
+                    <div class="onboarding-orb orb-two"></div>
+                    <div class="onboarding-orb orb-three"></div>
+                </div>
+                <button class="skip-btn" onclick="navigateTo('login-screen')" aria-label="Skip onboarding">Skip</button>
+                <div class="onboarding-slides">
+                    <div class="onboarding-slide active" data-slide="0">
+                        <div class="onboarding-slide-card browse-card">
+                            <span class="onboarding-kicker">Discover faster</span>
+                            <div class="onboarding-illustration">
+                                <div class="onb-floating-card floating-left">
+                                    <strong>4.8★</strong>
+                                    <span>2k+ places</span>
+                                </div>
+                                <div class="onb-circle">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="onb-floating-card floating-right">
+                                    <i class="fas fa-location-arrow"></i>
+                                    <span>Near you</span>
+                                </div>
+                            </div>
+                            <h2>Browse Restaurants</h2>
+                            <p>Explore hundreds of restaurants and cuisines near you with personalized recommendations</p>
+                            <div class="onboarding-pills">
+                                <span class="onboarding-pill">Live offers</span>
+                                <span class="onboarding-pill">Cuisine filters</span>
+                                <span class="onboarding-pill">Fast picks</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="onboarding-slide" data-slide="1">
+                        <div class="onboarding-slide-card order-card">
+                            <span class="onboarding-kicker">Checkout calmer</span>
+                            <div class="onboarding-illustration">
+                                <div class="onb-floating-card floating-left success-card">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>1-tap coupons</span>
+                                </div>
+                                <div class="onb-circle order">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="onb-floating-card floating-right">
+                                    <strong>Safe</strong>
+                                    <span>review first</span>
+                                </div>
+                            </div>
+                            <h2>Order Easily</h2>
+                            <p>Customize your meal, apply coupons, and move through checkout with safer, clearer steps</p>
+                            <div class="onboarding-pills">
+                                <span class="onboarding-pill green">Custom items</span>
+                                <span class="onboarding-pill green">Smart totals</span>
+                                <span class="onboarding-pill green">Safe payment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="onboarding-slide" data-slide="2">
+                        <div class="onboarding-slide-card enjoy-card">
+                            <span class="onboarding-kicker">Stay in control</span>
+                            <div class="onboarding-illustration">
+                                <div class="onb-floating-card floating-left">
+                                    <i class="fas fa-route"></i>
+                                    <span>Track live</span>
+                                </div>
+                                <div class="onb-circle enjoy">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="onb-floating-card floating-right accent-card">
+                                    <strong>Rate</strong>
+                                    <span>and reorder</span>
+                                </div>
+                            </div>
+                            <h2>Enjoy Your Food</h2>
+                            <p>Track your order in real-time and enjoy delicious food delivered to your doorstep</p>
+                            <div class="onboarding-pills">
+                                <span class="onboarding-pill purple">Live ETA</span>
+                                <span class="onboarding-pill purple">Easy support</span>
+                                <span class="onboarding-pill purple">Quick reorder</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="onboarding-bottom">
+                    <div class="onboarding-meta">
+                        <span class="onboarding-step-label" id="onboarding-step-label">Step 1 of 3</span>
+                        <span class="onboarding-step-note">A guided first look at the flow</span>
+                    </div>
+                    <div class="onboarding-dots">
+                        <span class="dot active" data-dot="0"></span>
+                        <span class="dot" data-dot="1"></span>
+                        <span class="dot" data-dot="2"></span>
+                    </div>
+                    <!-- Gestalt Continuity: Progress dots form a visual path -->
+                    <div class="onboarding-progress-bar">
+                        <div class="onboarding-progress-fill" id="onb-progress" style="width: 33%"></div>
+                    </div>
+                    <button class="onb-next-btn" id="onb-next-btn" aria-label="Next onboarding step">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 3: LOGIN ============ -->
+            <!-- HCI: Error Prevention, Feedback, Security-Usability, Form Design, Tolerance for Error -->
+            <div class="screen" id="login-screen">
+                <div class="login-header">
+                    <button class="back-btn" onclick="navigateTo('splash-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div class="login-content">
+                    <div class="login-welcome">
+                        <h1>Welcome!</h1>
+                        <p>Sign in to order your favorite food</p>
+                    </div>
+                    <div class="login-form">
+                        <div class="input-group">
+                            <label for="phone-input">Phone Number</label>
+                            <div class="phone-input-wrapper">
+                                <span class="country-code">+91</span>
+                                <input type="tel" id="phone-input" placeholder="Enter your phone number" maxlength="10" autocomplete="tel" aria-describedby="phone-error">
+                            </div>
+                            <!-- Error Prevention + Informative Feedback -->
+                            <div class="input-error" id="phone-error" role="alert">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>Please enter a valid 10-digit phone number</span>
+                            </div>
+                            <!-- Real-time validation indicator (Visibility of System Status) -->
+                            <div class="input-success" id="phone-success" role="status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Valid phone number</span>
+                            </div>
+                        </div>
+
+                        <!-- OTP Section (Progressive Disclosure) -->
+                        <div class="otp-section" id="otp-section">
+                            <p class="otp-label">Enter the OTP sent to your phone</p>
+                            <div class="otp-boxes" role="group" aria-label="OTP input">
+                                <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 1">
+                                <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 2">
+                                <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 3">
+                                <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="OTP digit 4">
+                            </div>
+                            <button class="resend-otp" id="resend-otp">Resend OTP in <span id="otp-timer">30</span>s</button>
+                        </div>
+
+                        <button class="login-btn" id="login-btn" onclick="handleLogin()">Send OTP</button>
+
+                        <div class="social-login">
+                            <p class="divider"><span>or continue with</span></p>
+                            <div class="social-buttons">
+                                <button class="social-btn google" onclick="navigateTo('home-screen')" aria-label="Sign in with Google">
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                                <button class="social-btn apple" onclick="navigateTo('home-screen')" aria-label="Sign in with Apple">
+                                    <i class="fab fa-apple"></i> Apple
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Skip Login: User Control & Freedom (Nielsen H3) -->
+                        <button class="skip-login-btn" onclick="navigateTo('home-screen')" aria-label="Skip login and browse as guest">
+                            Skip, browse as guest <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <!-- Password with show/hide toggle (Security-Usability Trade-off) -->
+                        <div class="input-group password-group" style="display:none" id="password-group">
+                            <label for="password-input">Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="password-input" placeholder="Enter password">
+                                <button class="toggle-password" onclick="togglePassword()" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye" id="password-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 4: HOME DASHBOARD ============ -->
+            <!-- HCI: Inverted Pyramid, Gestalt Laws, Visual Hierarchy, Balance, F-Pattern, Recognition over Recall -->
+            <div class="screen" id="home-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="home-header">
+                    <div class="location-bar" onclick="navigateTo('address-screen')">
+                        <div class="location-info">
+                            <span class="location-label">Deliver to</span>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Home - Sector 17, Hyderabad</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="icon-btn notification-btn" onclick="event.stopPropagation(); navigateTo('notifications-screen')" aria-label="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">3</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar (Recognition over Recall, Prominent Search) -->
+                    <div class="search-bar-home" onclick="navigateTo('search-screen')" role="search">
+                        <i class="fas fa-search"></i>
+                        <span class="search-placeholder">Search for food, restaurants...</span>
+                        <div class="search-mic" aria-label="Voice search">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                    </div>
+
+                    <div class="home-quick-strip">
+                        <div class="home-quick-chip warm">
+                            <i class="fas fa-bolt"></i>
+                            <span>18 min avg delivery</span>
+                        </div>
+                        <div class="home-quick-chip cool">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Safer checkout flow</span>
+                        </div>
+                        <div class="home-quick-chip soft">
+                            <i class="fas fa-leaf"></i>
+                            <span>12 healthy picks nearby</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-content" id="main-content">
+                    <!-- Promotional Banner Carousel (Persuasion: Scarcity, Reciprocity) -->
+                    <div class="banner-carousel" role="region" aria-label="Promotional offers">
+                        <div class="banner-track" id="banner-track">
+                            <div class="banner-card" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+                                <div class="banner-text">
+                                    <span class="banner-badge">LIMITED TIME</span>
+                                    <h3>50% OFF</h3>
+                                    <p>On your first order!</p>
+                                    <button class="banner-btn">Order Now</button>
+                                </div>
+                                <div class="banner-img">🍕</div>
+                            </div>
+                            <div class="banner-card" style="background: linear-gradient(135deg, #00B894, #55EFC4);">
+                                <div class="banner-text">
+                                    <span class="banner-badge">FREE DELIVERY</span>
+                                    <h3>Free Delivery</h3>
+                                    <p>On orders above ₹199</p>
+                                    <button class="banner-btn">Explore</button>
+                                </div>
+                                <div class="banner-img">🛵</div>
+                            </div>
+                            <div class="banner-card" style="background: linear-gradient(135deg, #6C5CE7, #A29BFE);">
+                                <div class="banner-text">
+                                    <span class="banner-badge">NEW</span>
+                                    <h3>Healthy Bowl</h3>
+                                    <p>Fresh salads & bowls</p>
+                                    <button class="banner-btn">Try Now</button>
+                                </div>
+                                <div class="banner-img">🥗</div>
+                            </div>
+                        </div>
+                        <div class="banner-dots" id="banner-dots" role="tablist">
+                            <span class="b-dot active" role="tab" aria-selected="true"></span>
+                            <span class="b-dot" role="tab" aria-selected="false"></span>
+                            <span class="b-dot" role="tab" aria-selected="false"></span>
+                        </div>
+                    </div>
+
+                    <!-- Food Categories (Gestalt Similarity, Recognition over Recall, Affordance) -->
+                    <div class="section">
+                        <h3 class="section-title">What's on your mind?</h3>
+                        <div class="category-grid" role="list">
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #FFF3E0;">🍕</div>
+                                <span>Pizza</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #FFF8E1;">🍛</div>
+                                <span>Biryani</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #FFEBEE;">🍔</div>
+                                <span>Burger</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #E8F5E9;">🥡</div>
+                                <span>Chinese</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #FCE4EC;">🍰</div>
+                                <span>Desserts</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #E3F2FD;">🌯</div>
+                                <span>Wraps</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #FFF3E0;">🍜</div>
+                                <span>Noodles</span>
+                            </div>
+                            <div class="category-item" onclick="navigateTo('search-screen')" role="listitem">
+                                <div class="cat-icon" style="background: #F3E5F5;">☕</div>
+                                <span>Cafe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Picks (Social Proof, Authority, Visual Dominance) -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3 class="section-title">Top Picks for You</h3>
+                            <button class="see-all-btn" onclick="navigateTo('search-screen')">See All</button>
+                        </div>
+                        <div class="horizontal-scroll" role="list">
+                            <div class="food-card" onclick="navigateTo('restaurant-screen')" role="listitem">
+                                <div class="food-img" style="background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));">
+                                    <div class="food-img-placeholder">🍕</div>
+                                    <span class="food-badge bestseller">⭐ Bestseller</span>
+                                    <span class="food-time"><i class="fas fa-clock"></i> 25 min</span>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Margherita Pizza</h4>
+                                    <p class="food-restaurant">Pizza Palace</p>
+                                    <div class="food-meta">
+                                        <span class="food-rating"><i class="fas fa-star"></i> 4.5</span>
+                                        <span class="food-price">₹199</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="food-card" onclick="navigateTo('restaurant-screen')" role="listitem">
+                                <div class="food-img" style="background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));">
+                                    <div class="food-img-placeholder">🍛</div>
+                                    <span class="food-badge trending">🔥 Trending</span>
+                                    <span class="food-time"><i class="fas fa-clock"></i> 30 min</span>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Chicken Biryani</h4>
+                                    <p class="food-restaurant">Biryani House</p>
+                                    <div class="food-meta">
+                                        <span class="food-rating"><i class="fas fa-star"></i> 4.7</span>
+                                        <span class="food-price">₹249</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="food-card" onclick="navigateTo('restaurant-screen')" role="listitem">
+                                <div class="food-img" style="background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));">
+                                    <div class="food-img-placeholder">🍔</div>
+                                    <span class="food-badge">💚 Healthy</span>
+                                    <span class="food-time"><i class="fas fa-clock"></i> 20 min</span>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Classic Burger</h4>
+                                    <p class="food-restaurant">Burger King</p>
+                                    <div class="food-meta">
+                                        <span class="food-rating"><i class="fas fa-star"></i> 4.3</span>
+                                        <span class="food-price">₹149</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular Restaurants (Gestalt Proximity, Figure-Ground, Scale) -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3 class="section-title">Popular Restaurants</h3>
+                            <button class="see-all-btn" onclick="navigateTo('search-screen')">See All</button>
+                        </div>
+
+                        <div class="restaurant-card" onclick="navigateTo('restaurant-screen')">
+                            <div class="rest-img-placeholder">
+                                <span>🍕</span>
+                            </div>
+                            <div class="rest-info">
+                                <h4>Pizza Palace</h4>
+                                <div class="rest-meta">
+                                    <span class="rest-rating"><i class="fas fa-star"></i> 4.5</span>
+                                    <span class="rest-time">25-30 min</span>
+                                    <span class="rest-price">₹200 for two</span>
+                                </div>
+                                <p class="rest-cuisine">Italian, Pizza, Fast Food</p>
+                                <div class="rest-offers">
+                                    <span class="offer-tag"><i class="fas fa-tag"></i> 50% OFF up to ₹100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-card" onclick="navigateTo('restaurant-screen')">
+                            <div class="rest-img-placeholder" style="background: #FFF8E1;">
+                                <span>🍛</span>
+                            </div>
+                            <div class="rest-info">
+                                <h4>Biryani House</h4>
+                                <div class="rest-meta">
+                                    <span class="rest-rating"><i class="fas fa-star"></i> 4.7</span>
+                                    <span class="rest-time">30-35 min</span>
+                                    <span class="rest-price">₹300 for two</span>
+                                </div>
+                                <p class="rest-cuisine">Biryani, Mughlai, North Indian</p>
+                                <div class="rest-offers">
+                                    <span class="offer-tag"><i class="fas fa-tag"></i> Free Delivery</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-card" onclick="navigateTo('restaurant-screen')">
+                            <div class="rest-img-placeholder" style="background: #E8F5E9;">
+                                <span>🥗</span>
+                            </div>
+                            <div class="rest-info">
+                                <h4>Green Bowl</h4>
+                                <div class="rest-meta">
+                                    <span class="rest-rating"><i class="fas fa-star"></i> 4.6</span>
+                                    <span class="rest-time">20-25 min</span>
+                                    <span class="rest-price">₹250 for two</span>
+                                </div>
+                                <p class="rest-cuisine">Salads, Healthy, Bowls</p>
+                                <div class="rest-offers">
+                                    <span class="offer-tag"><i class="fas fa-tag"></i> 30% OFF for new users</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="restaurant-card" onclick="navigateTo('restaurant-screen')">
+                            <div class="rest-img-placeholder" style="background: #FFEBEE;">
+                                <span>🍔</span>
+                            </div>
+                            <div class="rest-info">
+                                <h4>Burger King</h4>
+                                <div class="rest-meta">
+                                    <span class="rest-rating"><i class="fas fa-star"></i> 4.3</span>
+                                    <span class="rest-time">15-20 min</span>
+                                    <span class="rest-price">₹150 for two</span>
+                                </div>
+                                <p class="rest-cuisine">Burgers, American, Fast Food</p>
+                                <div class="rest-offers">
+                                    <span class="offer-tag"><i class="fas fa-tag"></i> Buy 1 Get 1 Free</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reorder Section (Memorability, Efficiency, Zipf's Least Effort) -->
+                    <div class="section" id="reorder-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Order Again</h3>
+                            <button class="see-all-btn" onclick="navigateTo('orders-screen')">View All</button>
+                        </div>
+                        <div class="horizontal-scroll">
+                            <div class="reorder-card" onclick="navigateTo('cart-screen')">
+                                <div class="reorder-img">🍕</div>
+                                <div class="reorder-info">
+                                    <h5>Margherita Pizza</h5>
+                                    <p>Pizza Palace</p>
+                                    <span class="reorder-price">₹199</span>
+                                </div>
+                                <button class="reorder-btn" aria-label="Reorder Margherita Pizza">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                            <div class="reorder-card" onclick="navigateTo('cart-screen')">
+                                <div class="reorder-img">🍛</div>
+                                <div class="reorder-info">
+                                    <h5>Chicken Biryani</h5>
+                                    <p>Biryani House</p>
+                                    <span class="reorder-price">₹249</span>
+                                </div>
+                                <button class="reorder-btn" aria-label="Reorder Chicken Biryani">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation (Serial Position, Primacy/Recency, Fitts' Law) -->
+                <nav class="bottom-nav" aria-label="Main navigation">
+                    <div class="nav-item active" onclick="navigateTo('home-screen')" role="tab" aria-selected="true">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </div>
+                    <div class="nav-item" onclick="navigateTo('search-screen')" role="tab">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </div>
+                    <div class="nav-item cart-nav" onclick="navigateTo('cart-screen')" role="tab">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <span class="cart-badge" id="cart-badge-home">2</span>
+                    </div>
+                    <div class="nav-item" onclick="navigateTo('orders-screen')" role="tab">
+                        <i class="fas fa-receipt"></i>
+                        <span>Orders</span>
+                    </div>
+                    <div class="nav-item" onclick="navigateTo('profile-screen')" role="tab">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- ============ SCREEN 5: SEARCH ============ -->
+            <!-- HCI: Recognition over Recall, Hick's Law, Flexibility, Progressive Disclosure -->
+            <div class="screen" id="search-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="search-header">
+                    <button class="back-btn" onclick="navigateTo('home-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search for food, restaurants..." autofocus aria-label="Search">
+                        <button class="search-clear" id="search-clear" aria-label="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <button class="search-voice-btn" aria-label="Voice search">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+
+                <!-- Filter Pills (Hick's Law - limiting choices, Gestalt Similarity) -->
+                <div class="filter-bar">
+                    <div class="filter-scroll">
+                        <button class="filter-pill active">All</button>
+                        <button class="filter-pill">Relevance</button>
+                        <button class="filter-pill">Rating 4.0+</button>
+                        <button class="filter-pill">Fast Delivery</button>
+                        <button class="filter-pill">Price: Low-High</button>
+                        <button class="filter-pill">Veg Only</button>
+                        <button class="filter-pill">Offers</button>
+                    </div>
+                </div>
+
+                <div class="search-content">
+                    <!-- Recent Searches (Memorability, Recognition over Recall) -->
+                    <div class="search-section" id="recent-searches">
+                        <div class="section-header">
+                            <h4>Recent Searches</h4>
+                            <button class="clear-btn">Clear All</button>
+                        </div>
+                        <div class="recent-list">
+                            <div class="recent-item" onclick="navigateTo('restaurant-screen')">
+                                <i class="fas fa-clock"></i>
+                                <span>Chicken Biryani</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="recent-item" onclick="navigateTo('restaurant-screen')">
+                                <i class="fas fa-clock"></i>
+                                <span>Pizza Palace</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="recent-item" onclick="navigateTo('restaurant-screen')">
+                                <i class="fas fa-clock"></i>
+                                <span>Burger near me</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trending Now (Social Proof, Gestalt Common Fate) -->
+                    <div class="search-section">
+                        <h4>Trending Now 🔥</h4>
+                        <div class="trending-grid">
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>🍕</span> Pizza
+                            </div>
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>🍛</span> Biryani
+                            </div>
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>🍔</span> Burger
+                            </div>
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>🍜</span> Noodles
+                            </div>
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>🍰</span> Cake
+                            </div>
+                            <div class="trending-chip" onclick="navigateTo('restaurant-screen')">
+                                <span>☕</span> Coffee
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuisine Filters (Gestalt Similarity, Category Design) -->
+                    <div class="search-section">
+                        <h4>Popular Cuisines</h4>
+                        <div class="cuisine-grid">
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #FFEBEE;">🇮🇹</div>
+                                <span>Italian</span>
+                            </div>
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #FFF3E0;">🇮🇳</div>
+                                <span>Indian</span>
+                            </div>
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #E8F5E9;">🇨🇳</div>
+                                <span>Chinese</span>
+                            </div>
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #E3F2FD;">🇲🇽</div>
+                                <span>Mexican</span>
+                            </div>
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #F3E5F5;">🇯🇵</div>
+                                <span>Japanese</span>
+                            </div>
+                            <div class="cuisine-item" onclick="navigateTo('restaurant-screen')">
+                                <div class="cuisine-icon" style="background: #FFF8E1;">🇹🇭</div>
+                                <span>Thai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="bottom-nav" aria-label="Main navigation">
+                    <div class="nav-item" onclick="navigateTo('home-screen')"><i class="fas fa-home"></i><span>Home</span></div>
+                    <div class="nav-item active" onclick="navigateTo('search-screen')"><i class="fas fa-search"></i><span>Search</span></div>
+                    <div class="nav-item cart-nav" onclick="navigateTo('cart-screen')"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge">2</span></div>
+                    <div class="nav-item" onclick="navigateTo('orders-screen')"><i class="fas fa-receipt"></i><span>Orders</span></div>
+                    <div class="nav-item" onclick="navigateTo('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></div>
+                </nav>
+            </div>
+
+            <!-- ============ SCREEN 6: RESTAURANT & MENU ============ -->
+            <!-- HCI: Mental Model (real menu), Gestalt Proximity, Constraints, Mapping, Direct Manipulation -->
+            <div class="screen" id="restaurant-screen">
+                <div class="rest-detail-header">
+                    <button class="back-btn-white" onclick="navigateTo('home-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="rest-detail-actions">
+                        <button class="action-btn-white" aria-label="Search menu">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="action-btn-white" aria-label="Share restaurant">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="action-btn-white favorite-btn" aria-label="Add to favorites" onclick="toggleFavorite(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rest-detail-banner" id="restaurant-banner" style="background: linear-gradient(135deg, #FF6B35, #FF8C42);">
+                    <div class="rest-detail-emoji" id="restaurant-emoji">🍕</div>
+                    <div class="rest-detail-info">
+                        <h2 id="restaurant-name">Pizza Palace</h2>
+                        <p class="rest-detail-cuisine" id="restaurant-cuisine">Italian, Pizza, Fast Food, Pasta</p>
+                        <p class="rest-detail-address" id="restaurant-address">Sector 17, Hyderabad</p>
+                        <div class="rest-detail-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="restaurant-rating"><i class="fas fa-star"></i> 4.5</span>
+                                <span class="stat-label" id="restaurant-rating-label">1.2K ratings</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="restaurant-delivery-time">25 min</span>
+                                <span class="stat-label">Delivery</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="restaurant-for-two">₹200</span>
+                                <span class="stat-label">For Two</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rest-menu-content">
+                    <!-- Offer Banner (Persuasion: Reciprocity + Scarcity) -->
+                    <div class="menu-offer-banner">
+                        <i class="fas fa-tag"></i>
+                        <span id="restaurant-offer">50% OFF up to ₹100 | Use code QUICKBITE50</span>
+                    </div>
+
+                    <!-- Veg/Non-Veg Toggle (Constraints, Flexibility, Universal Design) -->
+                    <div class="menu-controls">
+                        <div class="veg-toggle">
+                            <span class="veg-indicator">🟢</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="veg-toggle" aria-label="Show vegetarian only">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Veg Only</span>
+                        </div>
+                        <div class="menu-sort" role="button" tabindex="0" aria-label="Sort menu">
+                            <i class="fas fa-sort"></i> Sort
+                        </div>
+                    </div>
+
+                    <!-- Menu Category Tabs (Gestalt Similarity, Navigation) -->
+                    <div class="menu-category-tabs" role="tablist">
+                        <button class="menu-tab active" role="tab" aria-selected="true">Recommended</button>
+                        <button class="menu-tab" role="tab">Popular</button>
+                        <button class="menu-tab" role="tab">Combos</button>
+                        <button class="menu-tab" role="tab">Mains</button>
+                        <button class="menu-tab" role="tab">Drinks</button>
+                        <button class="menu-tab" role="tab">Desserts</button>
+                    </div>
+
+                    <!-- Menu Items (Gestalt Proximity, Figure-Ground) -->
+                    <div class="menu-section">
+                        <h4 class="menu-section-title"><span id="restaurant-menu-title">Recommended</span> <span class="item-count" id="restaurant-item-count">(6 items)</span></h4>
+                        <div id="restaurant-menu-list"></div>
+                    </div>
+                </div>
+
+                <!-- Floating Cart Bar (Visibility, Closure, Fitts' Law) -->
+                <div class="floating-cart-bar" onclick="navigateTo('cart-screen')">
+                    <div class="floating-cart-info">
+                        <span class="floating-cart-count">2 items</span>
+                        <span class="floating-cart-total">₹498</span>
+                    </div>
+                    <div class="floating-cart-action">
+                        View Cart <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 6b: ITEM CUSTOMIZATION ============ -->
+            <!-- HCI: Constraints, Flexibility, Direct Manipulation, Progressive Disclosure -->
+            <div class="screen" id="customize-screen">
+                <div class="customize-overlay" onclick="navigateTo('restaurant-screen')"></div>
+                <div class="customize-modal">
+                    <div class="customize-header">
+                        <h3>Customize Your Pizza</h3>
+                        <button class="close-modal" onclick="navigateTo('restaurant-screen')" aria-label="Close customization">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="customize-content">
+                        <!-- Size Selection (Radio - explicit, no default "nothing") -->
+                        <div class="customize-section">
+                            <h4>Choose Size <span class="required">*Required</span></h4>
+                            <div class="option-group">
+                                <label class="option-item active">
+                                    <input type="radio" name="size" value="regular" checked>
+                                    <div class="option-info">
+                                        <span class="option-name">Regular (7")</span>
+                                        <span class="option-price">₹199</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-circle"></i></span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="size" value="medium">
+                                    <div class="option-info">
+                                        <span class="option-name">Medium (10")</span>
+                                        <span class="option-price">₹349</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-circle"></i></span>
+                                </label>
+                                <label class="option-item">
+                                    <input type="radio" name="size" value="large">
+                                    <div class="option-info">
+                                        <span class="option-name">Large (13")</span>
+                                        <span class="option-price">₹499</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-circle"></i></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Toppings (Checkbox - multiple selection) -->
+                        <div class="customize-section">
+                            <h4>Extra Toppings <span class="optional">Optional</span></h4>
+                            <div class="option-group">
+                                <label class="option-item checkbox">
+                                    <input type="checkbox" name="topping" value="cheese">
+                                    <div class="option-info">
+                                        <span class="option-name">Extra Cheese</span>
+                                        <span class="option-price">+₹49</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-square"></i></span>
+                                </label>
+                                <label class="option-item checkbox">
+                                    <input type="checkbox" name="topping" value="jalapeno">
+                                    <div class="option-info">
+                                        <span class="option-name">Jalapenos</span>
+                                        <span class="option-price">+₹29</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-square"></i></span>
+                                </label>
+                                <label class="option-item checkbox">
+                                    <input type="checkbox" name="topping" value="olives">
+                                    <div class="option-info">
+                                        <span class="option-name">Black Olives</span>
+                                        <span class="option-price">+₹29</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-square"></i></span>
+                                </label>
+                                <label class="option-item checkbox">
+                                    <input type="checkbox" name="topping" value="mushroom">
+                                    <div class="option-info">
+                                        <span class="option-name">Mushrooms</span>
+                                        <span class="option-price">+₹39</span>
+                                    </div>
+                                    <span class="option-check"><i class="fas fa-check-square"></i></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions (Form Design) -->
+                        <div class="customize-section">
+                            <h4>Special Instructions <span class="optional">Optional</span></h4>
+                            <textarea class="special-instructions" placeholder="E.g., less spicy, no onions..." maxlength="200" aria-label="Special cooking instructions"></textarea>
+                            <span class="char-count">0/200</span>
+                        </div>
+                    </div>
+                    <div class="customize-footer">
+                        <div class="customize-total">
+                            <span>Total:</span>
+                            <span class="total-price">₹199</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addCustomizedItem()">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 7: CART ============ -->
+            <!-- HCI: Closure, Tesler's Law, Error Prevention, Reversal of Actions -->
+            <div class="screen" id="cart-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="cart-header">
+                    <button class="back-btn" onclick="navigateTo('restaurant-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Your Cart</h2>
+                    <button class="clear-cart-btn" onclick="confirmClearCart()" aria-label="Clear cart">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="cart-content">
+                    <div class="cart-restaurant">
+                        <div class="cart-rest-info">
+                            <span class="cart-rest-emoji">🍕</span>
+                            <div>
+                                <h4>Pizza Palace</h4>
+                                <p>Sector 17, Hyderabad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-items" id="cart-items-list"></div>
+
+                    <!-- Add More (Flexibility) -->
+                    <button class="add-more-btn" onclick="navigateTo('restaurant-screen')">
+                        <i class="fas fa-plus-circle"></i> Add more items
+                    </button>
+
+                    <!-- Coupon Section (Persuasion: Reciprocity, Commitment) -->
+                    <div class="coupon-section">
+                        <div class="coupon-input-wrapper">
+                            <i class="fas fa-tag"></i>
+                            <input type="text" class="coupon-input" placeholder="Enter coupon code" value="WELCOME40" aria-label="Coupon code">
+                            <button class="apply-coupon-btn" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <div class="coupon-applied" id="coupon-applied">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="coupon-applied-text">WELCOME40 applied! You saved ₹40</span>
+                            <button class="remove-coupon" aria-label="Remove coupon"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Instructions (Flexibility, User Support) -->
+                    <div class="delivery-instructions">
+                        <h4>Delivery Instructions</h4>
+                        <div class="instruction-chips">
+                            <button class="instruction-chip" onclick="toggleChip(this)">
+                                <i class="fas fa-bell-slash"></i> Don't ring bell
+                            </button>
+                            <button class="instruction-chip" onclick="toggleChip(this)">
+                                <i class="fas fa-door-open"></i> Leave at door
+                            </button>
+                            <button class="instruction-chip" onclick="toggleChip(this)">
+                                <i class="fas fa-phone"></i> Call on arrival
+                            </button>
+                            <button class="instruction-chip" onclick="toggleChip(this)">
+                                <i class="fas fa-utensils"></i> No cutlery
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address (Recognition, Memorability) -->
+                    <div class="delivery-address-section">
+                        <div class="section-header">
+                            <h4>Deliver to</h4>
+                            <button class="change-btn" onclick="navigateTo('address-screen')">Change</button>
+                        </div>
+                        <div class="address-card selected">
+                            <div class="address-icon"><i class="fas fa-home"></i></div>
+                            <div class="address-info">
+                                <h5>Home</h5>
+                                <p>B-204, Sector 17, Hyderabad, 500001</p>
+                            </div>
+                            <i class="fas fa-check-circle address-check"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bill Summary (Tesler's Law - system handles complexity, Transparency) -->
+                    <div class="bill-summary">
+                        <h4>Bill Summary</h4>
+                        <div class="bill-row">
+                            <span>Item Total</span>
+                            <span id="bill-item-total">₹597</span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Delivery Fee</span>
+                            <span class="delivery-fee" id="bill-delivery-fee">₹25</span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Platform Fee</span>
+                            <span id="bill-platform-fee">₹5</span>
+                        </div>
+                        <div class="bill-row">
+                            <span>GST & Charges</span>
+                            <span id="bill-gst">₹30</span>
+                        </div>
+                        <div class="bill-row discount" id="bill-discount-row">
+                            <span id="bill-discount-label">Discount (WELCOME40)</span>
+                            <span id="bill-discount-value">-₹40</span>
+                        </div>
+                        <div class="bill-row total">
+                            <span>Grand Total</span>
+                            <span id="bill-grand-total">₹617</span>
+                        </div>
+                    </div>
+
+                    <!-- Savings Banner (Positive Reinforcement, Persuasion) -->
+                    <div class="savings-banner" id="savings-banner">
+                        <i class="fas fa-smile-beam"></i>
+                        <span id="savings-text">You're saving ₹40 on this order!</span>
+                    </div>
+                </div>
+
+                <!-- Place Order Button (Closure, Fitts' Law - large target) -->
+                <div class="cart-footer">
+                    <div class="slide-action cart-slide-action" id="cart-payment-slider" data-target="payment-screen" tabindex="0" role="button" aria-label="Slide to review payment safely">
+                        <div class="slide-track">
+                            <div class="slide-thumb">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="slide-copy">
+                                <span class="slide-caption">Slide to review payment</span>
+                                <span class="slide-subcopy">Extra friction to avoid accidental taps</span>
+                            </div>
+                            <span class="slide-amount" id="cart-slider-total">₹617</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 7b: PAYMENT ============ -->
+            <!-- HCI: Security-Usability, Mental Model, Constraints, Trust, Authority -->
+            <div class="screen" id="payment-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="payment-header">
+                    <button class="back-btn" onclick="navigateTo('cart-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Payment</h2>
+                    <div class="secure-badge">
+                        <i class="fas fa-lock"></i> Secure
+                    </div>
+                </div>
+
+                <div class="payment-content">
+                    <!-- Payment Amount Summary -->
+                    <div class="payment-amount-card">
+                        <span class="payment-label">Amount to Pay</span>
+                        <span class="payment-amount" id="payment-amount">₹617</span>
+                    </div>
+
+                    <!-- Payment Methods (Flexibility, Mental Model, Recognition) -->
+                    <div class="payment-section">
+                        <h4>Choose Payment Method</h4>
+                        
+                        <div class="payment-method selected">
+                            <div class="pm-icon upi"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="pm-info">
+                                <h5>UPI</h5>
+                                <p>Google Pay, PhonePe, Paytm</p>
+                            </div>
+                            <i class="fas fa-check-circle pm-check"></i>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="pm-icon card"><i class="fas fa-credit-card"></i></div>
+                            <div class="pm-info">
+                                <h5>Credit / Debit Card</h5>
+                                <p>Visa, Mastercard, RuPay</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="pm-icon wallet"><i class="fas fa-wallet"></i></div>
+                            <div class="pm-info">
+                                <h5>Wallet</h5>
+                                <p>Paytm, Amazon Pay, Mobikwik</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="pm-icon netbanking"><i class="fas fa-university"></i></div>
+                            <div class="pm-info">
+                                <h5>Net Banking</h5>
+                                <p>All major banks</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+
+                        <div class="payment-method">
+                            <div class="pm-icon cod"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="pm-info">
+                                <h5>Cash on Delivery</h5>
+                                <p>Pay when you receive</p>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- Trust Indicators (Authority, Social Proof) -->
+                    <div class="trust-section">
+                        <div class="trust-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Secure Payments</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Easy Refunds</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-lock"></i>
+                            <span>256-bit SSL Encryption</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-footer">
+                    <div class="slide-action payment-slide-action" id="payment-confirm-slider" data-target="confirmation-screen" tabindex="0" role="button" aria-label="Slide to pay securely">
+                        <div class="slide-track secure-track">
+                            <div class="slide-thumb secure-thumb">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="slide-copy">
+                                <span class="slide-caption">Slide to pay securely</span>
+                                <span class="slide-subcopy">Intentional action before a charge</span>
+                            </div>
+                            <span class="slide-amount" id="payment-slider-total">₹617</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 8: ORDER CONFIRMATION ============ -->
+            <!-- HCI: Closure, Feedback, Satisfaction, Visual Dominance -->
+            <div class="screen" id="confirmation-screen">
+                <div class="confirmation-content">
+                    <div class="confetti-container" id="confetti">
+                        <div class="confetti-piece" style="--delay: 0s; --color: #FF6B35;"></div>
+                        <div class="confetti-piece" style="--delay: 0.2s; --color: #00B894;"></div>
+                        <div class="confetti-piece" style="--delay: 0.4s; --color: #6C5CE7;"></div>
+                        <div class="confetti-piece" style="--delay: 0.1s; --color: #FDCB6E;"></div>
+                        <div class="confetti-piece" style="--delay: 0.3s; --color: #E17055;"></div>
+                        <div class="confetti-piece" style="--delay: 0.5s; --color: #00CEC9;"></div>
+                        <div class="confetti-piece" style="--delay: 0.15s; --color: #FD79A8;"></div>
+                        <div class="confetti-piece" style="--delay: 0.35s; --color: #55EFC4;"></div>
+                    </div>
+
+                    <div class="success-icon">
+                        <div class="success-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+
+                    <h2>Order Placed!</h2>
+                    <p class="confirm-subtitle">Your order has been confirmed and will be delivered soon</p>
+
+                    <div class="confirmation-badges">
+                        <span class="confirmation-pill"><i class="fas fa-shield-alt"></i> Payment verified</span>
+                        <span class="confirmation-pill"><i class="fas fa-fire"></i> Kitchen started</span>
+                        <span class="confirmation-pill"><i class="fas fa-route"></i> Live ETA locked</span>
+                    </div>
+
+                    <div class="order-details-card">
+                        <div class="order-detail-row">
+                            <span>Order ID</span>
+                            <span class="order-id">#QB2024-7891</span>
+                        </div>
+                        <div class="order-detail-row">
+                            <span>Restaurant</span>
+                            <span id="confirm-restaurant-name">Pizza Palace</span>
+                        </div>
+                        <div class="order-detail-row">
+                            <span>Estimated Delivery</span>
+                            <span class="eta" id="confirm-eta">25-30 minutes</span>
+                        </div>
+                        <div class="order-detail-row total">
+                            <span>Total Paid</span>
+                            <span class="dynamic-grand-total">₹617</span>
+                        </div>
+                    </div>
+
+                    <div class="confirm-actions">
+                        <button class="track-order-btn" onclick="navigateTo('tracking-screen')">
+                            <i class="fas fa-map-marker-alt"></i> Track Your Order
+                        </button>
+                        <button class="back-home-btn" onclick="navigateTo('home-screen')">
+                            <i class="fas fa-home"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 9: ORDER TRACKING ============ -->
+            <!-- HCI: Visibility of System Status, Mapping, Feedback, Mental Model -->
+            <div class="screen" id="tracking-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="tracking-header">
+                    <button class="back-btn" onclick="navigateTo('home-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Track Order</h2>
+                    <button class="help-btn-sm" onclick="navigateTo('help-screen')" aria-label="Get help">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+
+                <div class="tracking-content">
+                    <!-- Map Visualization (Mental Model - real-world mapping) -->
+                    <div class="tracking-map">
+                        <div class="map-placeholder">
+                            <div class="map-grid"></div>
+                            <div class="map-road road-a"></div>
+                            <div class="map-road road-b"></div>
+                            <div class="map-road road-c"></div>
+                            <div class="map-area-tag area-a">Road No. 12</div>
+                            <div class="map-area-tag area-b">Gachibowli</div>
+                            <div class="map-route">
+                                <div class="map-pin restaurant-pin">
+                                    <i class="fas fa-store"></i>
+                                    <span id="tracking-restaurant-label">Pizza Palace</span>
+                                </div>
+                                <div class="map-line">
+                                    <div class="map-waypoint waypoint-one"></div>
+                                    <div class="map-waypoint waypoint-two"></div>
+                                    <div class="map-rider">
+                                        <i class="fas fa-motorcycle"></i>
+                                    </div>
+                                </div>
+                                <div class="map-pin home-pin">
+                                    <i class="fas fa-home"></i>
+                                    <span id="tracking-home-label">Your Home</span>
+                                </div>
+                            </div>
+                            <div class="map-status-pill">
+                                <i class="fas fa-location-arrow"></i>
+                                <span id="tracking-map-note">Rider near Road No. 12</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ETA Card (Visibility, Feedback) -->
+                    <div class="eta-card">
+                        <div class="eta-time">
+                            <h3>Arriving in</h3>
+                            <span class="eta-minutes" id="tracking-eta-minutes">18 min</span>
+                        </div>
+                        <div class="eta-progress">
+                            <div class="eta-progress-fill" id="tracking-progress-fill" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Order Status Steps (Gestalt Continuity, Closure, Mapping) -->
+                    <div class="tracking-steps">
+                        <div class="tracking-step completed">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <div class="step-info">
+                                <h5>Order Placed</h5>
+                                <p>9:15 AM</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step completed">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <div class="step-info">
+                                <h5>Preparing Your Order</h5>
+                                <p>9:18 AM - Restaurant is preparing your food</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step active">
+                            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+                            <div class="step-info">
+                                <h5>Out for Delivery</h5>
+                                <p>9:32 AM - Rider is on the way</p>
+                            </div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon"><i class="fas fa-flag-checkered"></i></div>
+                            <div class="step-info">
+                                <h5>Delivered</h5>
+                                <p>Estimated 9:45 AM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Partner (Social Proof, Trust, Communication) -->
+                    <div class="rider-card">
+                        <div class="rider-info">
+                            <div class="rider-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="rider-details">
+                                <h5>Ravi Kumar</h5>
+                                <div class="rider-rating">
+                                    <i class="fas fa-star"></i> 4.8 • 2,341 deliveries
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rider-actions">
+                            <button class="rider-call" aria-label="Call delivery partner">
+                                <i class="fas fa-phone-alt"></i>
+                            </button>
+                            <button class="rider-message" aria-label="Message delivery partner">
+                                <i class="fas fa-comment-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Order Items Summary -->
+                    <div class="tracking-order-summary">
+                        <h4>Order Summary</h4>
+                        <div id="tracking-order-items"></div>
+                        <div class="tracking-item total">
+                            <span>Total Paid</span>
+                            <span class="dynamic-grand-total">₹617</span>
+                        </div>
+                    </div>
+
+                    <!-- Cancel/Help Options (User Control, Robustness) -->
+                    <div class="tracking-actions">
+                        <button class="cancel-order-btn" onclick="showCancelConfirm()">
+                            <i class="fas fa-times-circle"></i> Cancel Order
+                        </button>
+                        <button class="help-tracking-btn" onclick="navigateTo('help-screen')">
+                            <i class="fas fa-headset"></i> Need Help?
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 10: ORDER HISTORY ============ -->
+            <!-- HCI: Memorability, Recognition, Efficiency, Power Law of Practice -->
+            <div class="screen" id="orders-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="orders-header">
+                    <h2>My Orders</h2>
+                </div>
+
+                <!-- Tab Navigation (Gestalt Similarity, Recognition) -->
+                <div class="order-tabs" role="tablist">
+                    <button class="order-tab active" role="tab" aria-selected="true" onclick="switchOrderTab(this, 'ongoing')">Ongoing</button>
+                    <button class="order-tab" role="tab" onclick="switchOrderTab(this, 'past')">Past Orders</button>
+                </div>
+
+                <div class="orders-content">
+                    <!-- Ongoing Orders -->
+                    <div class="order-list" id="ongoing-orders">
+                        <div class="order-card" onclick="navigateTo('tracking-screen')">
+                            <div class="order-card-header">
+                                <div class="order-rest">
+                                    <span class="order-emoji">🍕</span>
+                                    <div>
+                                        <h4>Pizza Palace</h4>
+                                        <p>#QB2024-7891 • 2 items</p>
+                                    </div>
+                                </div>
+                                <span class="order-status delivering">On the way</span>
+                            </div>
+                            <div class="order-card-body">
+                                <p>Margherita Pizza, Pepperoni Pizza</p>
+                                <div class="order-card-footer">
+                                    <span class="order-total">₹617</span>
+                                    <button class="track-btn">Track Order <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Orders -->
+                    <div class="order-list hidden" id="past-orders">
+                        <div class="order-card past">
+                            <div class="order-card-header">
+                                <div class="order-rest">
+                                    <span class="order-emoji">🍛</span>
+                                    <div>
+                                        <h4>Biryani House</h4>
+                                        <p>#QB2024-7856 • 1 item • 15 Apr</p>
+                                    </div>
+                                </div>
+                                <span class="order-status delivered">Delivered</span>
+                            </div>
+                            <div class="order-card-body">
+                                <p>Chicken Biryani</p>
+                                <div class="order-card-footer">
+                                    <span class="order-total">₹249</span>
+                                    <div class="past-order-actions">
+                                        <button class="reorder-btn-sm" onclick="event.stopPropagation(); navigateTo('cart-screen')">
+                                            <i class="fas fa-redo"></i> Reorder
+                                        </button>
+                                        <button class="rate-btn" onclick="event.stopPropagation(); navigateTo('rating-screen')">
+                                            <i class="fas fa-star"></i> Rate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-card past">
+                            <div class="order-card-header">
+                                <div class="order-rest">
+                                    <span class="order-emoji">🍔</span>
+                                    <div>
+                                        <h4>Burger King</h4>
+                                        <p>#QB2024-7821 • 3 items • 12 Apr</p>
+                                    </div>
+                                </div>
+                                <span class="order-status delivered">Delivered</span>
+                            </div>
+                            <div class="order-card-body">
+                                <p>Classic Burger, Fries, Coke</p>
+                                <div class="order-card-footer">
+                                    <span class="order-total">₹349</span>
+                                    <div class="past-order-actions">
+                                        <button class="reorder-btn-sm" onclick="event.stopPropagation(); navigateTo('cart-screen')">
+                                            <i class="fas fa-redo"></i> Reorder
+                                        </button>
+                                        <button class="rate-btn" onclick="event.stopPropagation(); navigateTo('rating-screen')">
+                                            <i class="fas fa-star"></i> Rate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="bottom-nav" aria-label="Main navigation">
+                    <div class="nav-item" onclick="navigateTo('home-screen')"><i class="fas fa-home"></i><span>Home</span></div>
+                    <div class="nav-item" onclick="navigateTo('search-screen')"><i class="fas fa-search"></i><span>Search</span></div>
+                    <div class="nav-item cart-nav" onclick="navigateTo('cart-screen')"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge">2</span></div>
+                    <div class="nav-item active" onclick="navigateTo('orders-screen')"><i class="fas fa-receipt"></i><span>Orders</span></div>
+                    <div class="nav-item" onclick="navigateTo('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></div>
+                </nav>
+            </div>
+
+            <!-- ============ SCREEN 10b: RATING ============ -->
+            <!-- HCI: Feedback, Closure, Social Proof contribution, Commitment -->
+            <div class="screen" id="rating-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="rating-header">
+                    <button class="back-btn" onclick="navigateTo('orders-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Rate Your Experience</h2>
+                </div>
+
+                <div class="rating-content">
+                    <div class="rating-restaurant">
+                        <span class="rating-emoji">🍛</span>
+                        <h3>Biryani House</h3>
+                        <p>Order #QB2024-7856</p>
+                    </div>
+
+                    <!-- Star Rating (Direct Manipulation, Affordance) -->
+                    <div class="rating-section">
+                        <h4>Rate the food</h4>
+                        <div class="star-rating" role="radiogroup" aria-label="Food rating">
+                            <i class="fas fa-star star" data-rating="1" onclick="setRating(this, 'food')"></i>
+                            <i class="fas fa-star star" data-rating="2" onclick="setRating(this, 'food')"></i>
+                            <i class="fas fa-star star" data-rating="3" onclick="setRating(this, 'food')"></i>
+                            <i class="fas fa-star star active" data-rating="4" onclick="setRating(this, 'food')"></i>
+                            <i class="fas fa-star star" data-rating="5" onclick="setRating(this, 'food')"></i>
+                        </div>
+                    </div>
+
+                    <div class="rating-section">
+                        <h4>Rate the delivery</h4>
+                        <div class="star-rating" role="radiogroup" aria-label="Delivery rating">
+                            <i class="fas fa-star star" data-rating="1" onclick="setRating(this, 'delivery')"></i>
+                            <i class="fas fa-star star" data-rating="2" onclick="setRating(this, 'delivery')"></i>
+                            <i class="fas fa-star star" data-rating="3" onclick="setRating(this, 'delivery')"></i>
+                            <i class="fas fa-star star" data-rating="4" onclick="setRating(this, 'delivery')"></i>
+                            <i class="fas fa-star star active" data-rating="5" onclick="setRating(this, 'delivery')"></i>
+                        </div>
+                    </div>
+
+                    <!-- Quick Feedback Tags (Gestalt Proximity, Hick's Law) -->
+                    <div class="rating-section">
+                        <h4>What did you like?</h4>
+                        <div class="feedback-tags">
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">😋 Tasty Food</button>
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">📦 Good Packaging</button>
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">⚡ Fast Delivery</button>
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">💰 Value for Money</button>
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">🥗 Fresh Ingredients</button>
+                            <button class="feedback-tag" onclick="toggleFeedbackTag(this)">😊 Friendly Rider</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-section">
+                        <h4>Write a review <span class="optional">(Optional)</span></h4>
+                        <textarea class="review-textarea" placeholder="Tell us about your experience..." aria-label="Write review"></textarea>
+                    </div>
+
+                    <!-- Photo Upload (Direct Manipulation) -->
+                    <div class="rating-section">
+                        <h4>Add Photos <span class="optional">(Optional)</span></h4>
+                        <div class="photo-upload">
+                            <button class="upload-btn" aria-label="Upload photo">
+                                <i class="fas fa-camera"></i>
+                                <span>Add Photo</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="submit-rating-btn" onclick="navigateTo('orders-screen')">
+                        Submit Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 11: PROFILE ============ -->
+            <!-- HCI: User Control, Flexibility, Recognition, Navigation Design -->
+            <div class="screen" id="profile-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="profile-header">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-name">
+                            <h2>Niranjan Y</h2>
+                            <p>+91 9876543210</p>
+                        </div>
+                        <button class="edit-profile-btn" aria-label="Edit profile">
+                            <i class="fas fa-pencil-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <!-- Quick Stats (Visual Balance, Gestalt Proximity) -->
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">12</span>
+                            <span class="stat-text">Orders</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">₹340</span>
+                            <span class="stat-text">Saved</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">4</span>
+                            <span class="stat-text">Favorites</span>
+                        </div>
+                    </div>
+
+                    <!-- Profile Menu (Gestalt Proximity, Clear Information Architecture) -->
+                    <div class="profile-menu">
+                        <div class="menu-group">
+                            <h4 class="menu-group-title">My Account</h4>
+                            <div class="profile-menu-item" onclick="navigateTo('address-screen')">
+                                <div class="pmi-icon" style="background: #FFF3E0;"><i class="fas fa-map-marker-alt" style="color: #FF6B35;"></i></div>
+                                <span>Saved Addresses</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <div class="pmi-icon" style="background: #E3F2FD;"><i class="fas fa-credit-card" style="color: #2196F3;"></i></div>
+                                <span>Payment Methods</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="profile-menu-item" onclick="navigateTo('favorites-screen')">
+                                <div class="pmi-icon" style="background: #FCE4EC;"><i class="fas fa-heart" style="color: #E91E63;"></i></div>
+                                <span>Favorites</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <div class="menu-group">
+                            <h4 class="menu-group-title">Preferences</h4>
+                            <div class="profile-menu-item">
+                                <div class="pmi-icon" style="background: #E8F5E9;"><i class="fas fa-bell" style="color: #4CAF50;"></i></div>
+                                <span>Notifications</span>
+                                <label class="toggle-switch sm">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="profile-menu-item" onclick="navigateTo('accessibility-screen')">
+                                <div class="pmi-icon" style="background: #F3E5F5;"><i class="fas fa-universal-access" style="color: #9C27B0;"></i></div>
+                                <span>Accessibility</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <div class="pmi-icon" style="background: #263238;"><i class="fas fa-moon" style="color: #FFF;"></i></div>
+                                <span>Dark Mode</span>
+                                <label class="toggle-switch sm">
+                                    <input type="checkbox" id="dark-mode-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="profile-menu-item">
+                                <div class="pmi-icon" style="background: #FFF3E0;"><i class="fas fa-language" style="color: #FF6B35;"></i></div>
+                                <span>Language</span>
+                                <span class="menu-value">English</span>
+                            </div>
+                        </div>
+
+                        <div class="menu-group">
+                            <h4 class="menu-group-title">Support</h4>
+                            <div class="profile-menu-item" onclick="navigateTo('help-screen')">
+                                <div class="pmi-icon" style="background: #E8F5E9;"><i class="fas fa-headset" style="color: #00B894;"></i></div>
+                                <span>Help & Support</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <div class="pmi-icon" style="background: #E3F2FD;"><i class="fas fa-info-circle" style="color: #2196F3;"></i></div>
+                                <span>About</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <button class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <nav class="bottom-nav" aria-label="Main navigation">
+                    <div class="nav-item" onclick="navigateTo('home-screen')"><i class="fas fa-home"></i><span>Home</span></div>
+                    <div class="nav-item" onclick="navigateTo('search-screen')"><i class="fas fa-search"></i><span>Search</span></div>
+                    <div class="nav-item cart-nav" onclick="navigateTo('cart-screen')"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge">2</span></div>
+                    <div class="nav-item" onclick="navigateTo('orders-screen')"><i class="fas fa-receipt"></i><span>Orders</span></div>
+                    <div class="nav-item active" onclick="navigateTo('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></div>
+                </nav>
+            </div>
+
+            <!-- ============ SCREEN 12: HELP & SUPPORT ============ -->
+            <!-- HCI: User Support Systems, Quick Reference, Task-Specific Help, Adaptive Help -->
+            <div class="screen" id="help-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="help-header">
+                    <button class="back-btn" onclick="navigateTo('profile-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Help & Support</h2>
+                </div>
+
+                <div class="help-content">
+                    <!-- Search Help (Quick Reference) -->
+                    <div class="help-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for help topics..." aria-label="Search help">
+                    </div>
+
+                    <!-- Quick Actions (Task-Specific Help, Gestalt Proximity) -->
+                    <div class="help-quick-actions">
+                        <div class="help-action-card" onclick="navigateTo('tracking-screen')">
+                            <i class="fas fa-box"></i>
+                            <span>Track Order</span>
+                        </div>
+                        <div class="help-action-card">
+                            <i class="fas fa-undo"></i>
+                            <span>Refund</span>
+                        </div>
+                        <div class="help-action-card">
+                            <i class="fas fa-ban"></i>
+                            <span>Cancel Order</span>
+                        </div>
+                        <div class="help-action-card">
+                            <i class="fas fa-headset"></i>
+                            <span>Live Chat</span>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Accordion (Progressive Disclosure, Hick's Law) -->
+                    <div class="faq-section">
+                        <h4>Frequently Asked Questions</h4>
+                        
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <span>How do I track my order?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Go to Orders → Tap on your active order → You'll see real-time tracking with delivery partner details and estimated arrival time.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <span>How to apply a coupon code?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>In the cart screen, enter your coupon code in the "Enter coupon code" field and tap "Apply". The discount will be reflected in your bill summary.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <span>Can I cancel my order?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes, you can cancel before the restaurant starts preparing. Go to Track Order → Cancel Order. Refunds are processed within 2-3 business days.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <span>How do I change my delivery address?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>In the cart screen, tap "Change" next to the delivery address. You can select from saved addresses or add a new one.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <span>What payment methods are accepted?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>We accept UPI (Google Pay, PhonePe), Credit/Debit Cards, Wallets (Paytm, Amazon Pay), Net Banking, and Cash on Delivery.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Options (Flexibility, Multiple Support Channels) -->
+                    <div class="contact-section">
+                        <h4>Still need help?</h4>
+                        <div class="contact-options">
+                            <button class="contact-option">
+                                <i class="fas fa-comment-dots"></i>
+                                <div>
+                                    <h5>Live Chat</h5>
+                                    <p>Chat with our support team</p>
+                                </div>
+                            </button>
+                            <button class="contact-option">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <h5>Call Us</h5>
+                                    <p>1800-123-4567 (Toll Free)</p>
+                                </div>
+                            </button>
+                            <button class="contact-option">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>support@quickbite.com</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 13: NOTIFICATIONS ============ -->
+            <!-- HCI: Visibility of System Status, Primacy/Recency, Gestalt Common Fate -->
+            <div class="screen" id="notifications-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="notifications-header">
+                    <button class="back-btn" onclick="navigateTo('home-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Notifications</h2>
+                    <button class="mark-all-read" aria-label="Mark all as read">Mark all read</button>
+                </div>
+
+                <div class="notifications-content">
+                    <div class="notification-item unread">
+                        <div class="notif-icon order"><i class="fas fa-motorcycle"></i></div>
+                        <div class="notif-info">
+                            <h5>Your order is on its way!</h5>
+                            <p>Ravi Kumar is delivering your order from Pizza Palace</p>
+                            <span class="notif-time">2 min ago</span>
+                        </div>
+                        <div class="notif-dot"></div>
+                    </div>
+
+                    <div class="notification-item unread">
+                        <div class="notif-icon promo"><i class="fas fa-tag"></i></div>
+                        <div class="notif-info">
+                            <h5>Weekend Special! 🎉</h5>
+                            <p>Get 60% OFF on your next order. Use code WEEKEND60</p>
+                            <span class="notif-time">1 hour ago</span>
+                        </div>
+                        <div class="notif-dot"></div>
+                    </div>
+
+                    <div class="notification-item unread">
+                        <div class="notif-icon info"><i class="fas fa-star"></i></div>
+                        <div class="notif-info">
+                            <h5>Rate your last order</h5>
+                            <p>How was your Chicken Biryani from Biryani House?</p>
+                            <span class="notif-time">3 hours ago</span>
+                        </div>
+                        <div class="notif-dot"></div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notif-icon order"><i class="fas fa-check-circle"></i></div>
+                        <div class="notif-info">
+                            <h5>Order Delivered!</h5>
+                            <p>Your order from Biryani House has been delivered</p>
+                            <span class="notif-time">Yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notif-icon promo"><i class="fas fa-gift"></i></div>
+                        <div class="notif-info">
+                            <h5>You've earned ₹50 cashback!</h5>
+                            <p>Cashback added to your wallet for your last order</p>
+                            <span class="notif-time">Yesterday</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 14: SAVED ADDRESSES ============ -->
+            <!-- HCI: Memorability, Efficiency, Flexibility, Recognition -->
+            <div class="screen" id="address-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="address-header">
+                    <button class="back-btn" onclick="navigateTo('profile-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Saved Addresses</h2>
+                </div>
+
+                <div class="address-content">
+                    <!-- Current Location (Efficiency, Low Physical Effort) -->
+                    <button class="use-current-location">
+                        <i class="fas fa-crosshairs"></i>
+                        <div>
+                            <h5>Use Current Location</h5>
+                            <p>Using GPS</p>
+                        </div>
+                    </button>
+
+                    <div class="address-highlight-card">
+                        <div class="address-highlight-copy">
+                            <span class="address-highlight-kicker">Smart delivery zone</span>
+                            <h4>Fastest drop-off saved for tonight</h4>
+                            <p>Home and campus are pinned so checkout stays quick, safe, and familiar.</p>
+                        </div>
+                        <div class="address-mini-map">
+                            <span class="mini-map-pill">2 km radius</span>
+                            <div class="mini-map-dot home"></div>
+                            <div class="mini-map-dot work"></div>
+                            <div class="mini-map-route"></div>
+                        </div>
+                    </div>
+
+                    <div class="saved-addresses">
+                        <div class="address-card-full selected">
+                            <div class="address-type-icon home"><i class="fas fa-home"></i></div>
+                            <div class="address-details">
+                                <h5>Home</h5>
+                                <p>B-204, Sector 17, Hyderabad, Telangana 500001</p>
+                            </div>
+                            <div class="address-actions-menu">
+                                <button aria-label="Edit address"><i class="fas fa-pencil-alt"></i></button>
+                                <button aria-label="Delete address"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="address-card-full">
+                            <div class="address-type-icon work"><i class="fas fa-briefcase"></i></div>
+                            <div class="address-details">
+                                <h5>Work</h5>
+                                <p>IIIT Hyderabad, Gachibowli, Hyderabad, 500032</p>
+                            </div>
+                            <div class="address-actions-menu">
+                                <button aria-label="Edit address"><i class="fas fa-pencil-alt"></i></button>
+                                <button aria-label="Delete address"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="address-card-full">
+                            <div class="address-type-icon other"><i class="fas fa-map-pin"></i></div>
+                            <div class="address-details">
+                                <h5>Friend's Place</h5>
+                                <p>A-101, Green Valley Apartments, Madhapur, 500081</p>
+                            </div>
+                            <div class="address-actions-menu">
+                                <button aria-label="Edit address"><i class="fas fa-pencil-alt"></i></button>
+                                <button aria-label="Delete address"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="address-card-full">
+                            <div class="address-type-icon other"><i class="fas fa-tree-city"></i></div>
+                            <div class="address-details">
+                                <h5>Parents' Home</h5>
+                                <p>14-7-118, Himayatnagar Main Road, Hyderabad, 500029</p>
+                            </div>
+                            <div class="address-actions-menu">
+                                <button aria-label="Edit address"><i class="fas fa-pencil-alt"></i></button>
+                                <button aria-label="Delete address"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="address-card-full">
+                            <div class="address-type-icon other"><i class="fas fa-umbrella-beach"></i></div>
+                            <div class="address-details">
+                                <h5>Weekend Stay</h5>
+                                <p>Flat 906, Palm Crest Residency, Kondapur, Hyderabad, 500084</p>
+                            </div>
+                            <div class="address-actions-menu">
+                                <button aria-label="Edit address"><i class="fas fa-pencil-alt"></i></button>
+                                <button aria-label="Delete address"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="add-address-btn">
+                        <i class="fas fa-plus"></i> Add New Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 15: FAVORITES ============ -->
+            <!-- HCI: Memorability, Efficiency, Personalization, Flexibility -->
+            <div class="screen" id="favorites-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="favorites-header">
+                    <button class="back-btn" onclick="navigateTo('profile-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Favorites</h2>
+                </div>
+
+                <div class="favorites-content">
+                    <div class="favorite-card" onclick="navigateTo('restaurant-screen')">
+                        <div class="fav-img">🍕</div>
+                        <div class="fav-info">
+                            <h4>Pizza Palace</h4>
+                            <p>Italian, Pizza • ₹200 for two</p>
+                            <div class="fav-meta">
+                                <span><i class="fas fa-star"></i> 4.5</span>
+                                <span>25 min</span>
+                            </div>
+                        </div>
+                        <button class="fav-remove" aria-label="Remove from favorites">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="favorite-card" onclick="navigateTo('restaurant-screen')">
+                        <div class="fav-img">🍛</div>
+                        <div class="fav-info">
+                            <h4>Biryani House</h4>
+                            <p>Biryani, Mughlai • ₹300 for two</p>
+                            <div class="fav-meta">
+                                <span><i class="fas fa-star"></i> 4.7</span>
+                                <span>30 min</span>
+                            </div>
+                        </div>
+                        <button class="fav-remove" aria-label="Remove from favorites">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="favorite-card" onclick="navigateTo('restaurant-screen')">
+                        <div class="fav-img">🥗</div>
+                        <div class="fav-info">
+                            <h4>Green Bowl</h4>
+                            <p>Salads, Healthy • ₹250 for two</p>
+                            <div class="fav-meta">
+                                <span><i class="fas fa-star"></i> 4.6</span>
+                                <span>20 min</span>
+                            </div>
+                        </div>
+                        <button class="fav-remove" aria-label="Remove from favorites">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="favorite-card" onclick="navigateTo('restaurant-screen')">
+                        <div class="fav-img">🍔</div>
+                        <div class="fav-info">
+                            <h4>Burger King</h4>
+                            <p>Burgers, American • ₹150 for two</p>
+                            <div class="fav-meta">
+                                <span><i class="fas fa-star"></i> 4.3</span>
+                                <span>15 min</span>
+                            </div>
+                        </div>
+                        <button class="fav-remove" aria-label="Remove from favorites">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCREEN 16: ACCESSIBILITY SETTINGS ============ -->
+            <!-- HCI: Universal Design, Equitable Use, Perceptible Information -->
+            <div class="screen" id="accessibility-screen">
+                <div class="status-bar">
+                    <span class="time-display">9:41</span>
+                    <div class="status-icons">
+                        <span class="material-symbols-outlined">signal_cellular_alt</span>
+                        <span class="material-symbols-outlined">wifi</span>
+                        <span class="material-symbols-outlined">battery_full</span>
+                    </div>
+                </div>
+
+                <div class="accessibility-header">
+                    <button class="back-btn" onclick="navigateTo('profile-screen')" aria-label="Go back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Accessibility</h2>
+                </div>
+
+                <div class="accessibility-content">
+                    <p class="accessibility-desc">Customize your experience for better accessibility</p>
+
+                    <div class="accessibility-group">
+                        <h4>Display</h4>
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-text-height"></i>
+                                <div>
+                                    <h5>Text Size</h5>
+                                    <p>Adjust font size for better readability</p>
+                                </div>
+                            </div>
+                            <div class="text-size-slider">
+                                <span class="size-label small">A</span>
+                                <input type="range" min="1" max="5" value="3" class="size-range" id="text-size-range" aria-label="Text size">
+                                <span class="size-label large">A</span>
+                            </div>
+                        </div>
+
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-adjust"></i>
+                                <div>
+                                    <h5>High Contrast</h5>
+                                    <p>Increase color contrast for visibility</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch sm">
+                                <input type="checkbox" id="high-contrast-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-palette"></i>
+                                <div>
+                                    <h5>Color Blind Mode</h5>
+                                    <p>Adjusted colors for color vision deficiency</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch sm">
+                                <input type="checkbox" id="color-blind-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="accessibility-group">
+                        <h4>Interaction</h4>
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-hand-pointer"></i>
+                                <div>
+                                    <h5>Larger Touch Targets</h5>
+                                    <p>Increase button and tap area sizes</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch sm">
+                                <input type="checkbox" id="large-targets-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-closed-captioning"></i>
+                                <div>
+                                    <h5>Screen Reader Support</h5>
+                                    <p>Enhanced labels for screen readers</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch sm">
+                                <input type="checkbox" id="screen-reader-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="accessibility-option">
+                            <div class="acc-info">
+                                <i class="fas fa-ban"></i>
+                                <div>
+                                    <h5>Reduce Animations</h5>
+                                    <p>Minimize motion for sensitive users</p>
+                                </div>
+                            </div>
+                            <label class="toggle-switch sm">
+                                <input type="checkbox" id="reduce-motion-toggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TOOLTIP / CONTEXTUAL HELP OVERLAY ============ -->
+            <!-- HCI: Adaptive Help, Quick Reference, Unobtrusive Support -->
+            <div class="tooltip-overlay" id="tooltip-overlay" style="display:none;">
+                <div class="tooltip-content">
+                    <button class="tooltip-close" onclick="hideTooltip()" aria-label="Close tooltip">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="tooltip-body" id="tooltip-body">
+                        <!-- Dynamic tooltip content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CONFIRMATION DIALOG ============ -->
+            <!-- HCI: Error Prevention, Confirmation, User Control -->
+            <div class="confirm-dialog" id="confirm-dialog" style="display:none;">
+                <div class="confirm-overlay" onclick="hideConfirmDialog()"></div>
+                <div class="confirm-modal">
+                    <div class="confirm-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 id="confirm-title">Are you sure?</h3>
+                    <p id="confirm-message">This action cannot be undone.</p>
+                    <div class="confirm-actions">
+                        <button class="confirm-cancel" onclick="hideConfirmDialog()">Cancel</button>
+                        <button class="confirm-ok" id="confirm-ok-btn">Confirm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TOAST NOTIFICATION ============ -->
+            <!-- HCI: Feedback, Visibility of System Status, Unobtrusive -->
+            <div class="toast" id="toast">
+                <i class="fas fa-check-circle toast-icon"></i>
+                <span class="toast-message" id="toast-message">Item added to cart</span>
+            </div>
+
+        </div>
+        <div class="phone-home-indicator"></div>
+    </div>
+
+    <!-- Screen Navigator (outside phone for desktop) -->
+    <div class="shortcuts-panel" id="shortcuts-panel">
+        <h3>Screen Navigator</h3>
+        <p class="shortcut-subtitle">Click any screen to jump there instantly while testing.</p>
+        <div class="shortcut-list">
+            <button type="button" class="shortcut-item active" data-target="splash-screen"><kbd>1</kbd><span>Splash</span></button>
+            <button type="button" class="shortcut-item" data-target="onboarding-screen"><kbd>2</kbd><span>Onboarding</span></button>
+            <button type="button" class="shortcut-item" data-target="login-screen"><kbd>3</kbd><span>Login</span></button>
+            <button type="button" class="shortcut-item" data-target="home-screen"><kbd>4</kbd><span>Home</span></button>
+            <button type="button" class="shortcut-item" data-target="search-screen"><kbd>5</kbd><span>Search</span></button>
+            <button type="button" class="shortcut-item" data-target="restaurant-screen"><kbd>6</kbd><span>Restaurant</span></button>
+            <button type="button" class="shortcut-item" data-target="cart-screen"><kbd>7</kbd><span>Cart</span></button>
+            <button type="button" class="shortcut-item" data-target="payment-screen"><kbd>8</kbd><span>Payment</span></button>
+            <button type="button" class="shortcut-item" data-target="confirmation-screen"><kbd>9</kbd><span>Confirmation</span></button>
+            <button type="button" class="shortcut-item" data-target="tracking-screen"><kbd>0</kbd><span>Tracking</span></button>
+            <button type="button" class="shortcut-item" data-target="orders-screen"><kbd>Q</kbd><span>Orders</span></button>
+            <button type="button" class="shortcut-item" data-target="profile-screen"><kbd>W</kbd><span>Profile</span></button>
+            <button type="button" class="shortcut-item" data-target="help-screen"><kbd>E</kbd><span>Help</span></button>
+            <button type="button" class="shortcut-item" data-target="notifications-screen"><kbd>R</kbd><span>Notifications</span></button>
+            <button type="button" class="shortcut-item" data-target="address-screen"><kbd>T</kbd><span>Addresses</span></button>
+            <button type="button" class="shortcut-item" data-target="favorites-screen"><kbd>Y</kbd><span>Favorites</span></button>
+            <button type="button" class="shortcut-item" data-target="accessibility-screen"><kbd>U</kbd><span>Accessibility</span></button>
+            <button type="button" class="shortcut-item" data-target="rating-screen"><kbd>I</kbd><span>Rating</span></button>
+            <button type="button" class="shortcut-item" data-target="customize-screen"><kbd>O</kbd><span>Customize</span></button>
+        </div>
+        <p class="shortcut-hint">Use the same keys above, or press Esc to step back.</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

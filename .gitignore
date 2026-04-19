@@ -1,0 +1,26 @@
+# Python
+*.py
+venv/
+__pycache__/
+
+# Screenshots & crops
+screenshots/
+feature_crops/
+precise_crops/
+precise_experiment/
+
+# Mid folder
+Mid/
+
+# LaTeX
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+
+# Misc
+*.md
+Context.txt
+.DS_Store
